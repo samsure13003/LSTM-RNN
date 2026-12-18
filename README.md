@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="photo/banner.png" alt="LSTM-RNN WikiText-2 Next-Word Prediction banner" width="100%">
+<img src="photo\LSTM-RNN-banner.png" alt="LSTM-RNN WikiText-2 Next-Word Prediction banner" width="100%">
 
 <p><sub><em>The prediction example shown in the banner is illustrative; benchmark results are reported in the Results section.</em></sub></p>
 
