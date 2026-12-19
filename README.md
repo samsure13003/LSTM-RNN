@@ -22,6 +22,8 @@
 
 [Overview](#-project-overview) · [Features](#-key-features) · [Results](#-model-results) · [Installation](#-installation) · [Usage](#-run-the-application)
 
+[**🚀 Live demo**](https://lstm-rnn-ythf9gx5yyz8mo4fpbgiuh.streamlit.app/)
+
 </div>
 
 ---
@@ -49,11 +51,25 @@ This is an educational language-modeling project. Its output represents learned 
 
 ## 🖥️ Application preview
 
-The Streamlit interface brings the model's main capabilities together in one place.
+The deployed Streamlit interface brings the model's main capabilities together in one place.
+
+**Try the live application:** [https://lstm-rnn-ythf9gx5yyz8mo4fpbgiuh.streamlit.app/](https://lstm-rnn-ythf9gx5yyz8mo4fpbgiuh.streamlit.app/)
 
 <p align="center">
   <img src="photo/Screenshot%202026-12-18%20225656.png" alt="Screenshot of the LSTM next-word prediction Streamlit application" width="90%">
 </p>
+
+### Live app guide
+
+| Tab | What you can do |
+|---|---|
+| 🔮 **Next-word prediction** | Enter a prompt or choose an example, view the top-ranked next word, inspect candidate probabilities, compare temperature values and see the final prompt-plus-prediction preview. |
+| ✍️ **Text generation** | Generate 5–100 words from a starting phrase with temperature, Top-K and Top-P controls. Set a random seed for reproducible output, view confidence at every step and download the generated text or CSV generation log. |
+| 🔎 **Tokenizer inspector** | Inspect cleaned tokens, token IDs, known/OOV status and vocabulary coverage. The app also displays the exact left-padded 12-token model input. |
+| 📏 **Evaluate text** | Run teacher-forced evaluation on up to 500 tokens, optionally exclude OOV targets, view perplexity, Top-1/Top-5 accuracy and surprisal, inspect the token-level table and download a CSV report. |
+| 📊 **Model report** | View saved test, validation and training metrics, training curves, epoch history, model architecture and experiment configuration. |
+
+The sidebar displays the loaded model file, vocabulary size, context length and parameter count. Shared generation controls include prediction strategy (`Top suggestion` or `Sample`), temperature, Top-K, Top-P and the number of ranked suggestions.
 
 ## ⚙️ How it works
 
@@ -165,11 +181,12 @@ The following results are reported by the notebook's saved `artifacts/training_r
 
 | Metric | Result |
 |---|---:|
+| Train perplexity | **77.44** |
+| Validation perplexity | 150.09 |
 | Test perplexity | **141.94** |
 | Test perplexity excluding OOV targets | 212.90 |
 | Test Top-1 accuracy | **22.22%** |
 | Test Top-5 accuracy | **42.37%** |
-| Validation perplexity | 150.09 |
 | Unigram baseline test perplexity | 594.57 |
 
 **How to interpret these metrics:**
@@ -179,6 +196,28 @@ The following results are reported by the notebook's saved `artifacts/training_r
 - **Unigram baseline:** A simple frequency-based reference model. The LSTM's lower test perplexity indicates that it learned useful context beyond individual word frequency.
 
 The application also has a separate evaluation feature for user-entered text. Those results are not the same as the held-out test-set results above.
+
+## 🔧 Live app model configuration
+
+The deployed application loads `wikitext2_lstm_final.keras` together with `tokenizer.pkl` and uses the saved `training_report.json` to populate the model report.
+
+| Setting | Live app value |
+|---|---:|
+| Dataset | WikiText-2 (raw) |
+| Vocabulary size | 10,000 |
+| Context length | 12 tokens |
+| Embedding dimension | 128 |
+| LSTM units | 256 |
+| Dropout | 0.30 |
+| Batch size | 256 |
+| Maximum epochs | 15 |
+| Epochs completed | 10 |
+| Learning rate | 0.001 |
+| Training paragraphs | 17,556 |
+| Training samples | 1,725,827 |
+| Training-token coverage | 90.74% |
+| Training time | 19.1 minutes |
+| TensorFlow | 2.21.0 |
 
 ## 📁 Project structure
 
@@ -270,6 +309,8 @@ streamlit run app.py
 Streamlit will provide a local URL in the terminal. Open that URL in your browser to use the application.
 
 Make sure the required model and tokenizer files are inside the `artifacts/` directory.
+
+The current deployed version is available at [https://lstm-rnn-ythf9gx5yyz8mo4fpbgiuh.streamlit.app/](https://lstm-rnn-ythf9gx5yyz8mo4fpbgiuh.streamlit.app/).
 
 ## 🧪 Train the model
 
